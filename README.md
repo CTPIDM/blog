@@ -3,7 +3,10 @@
 CTPIDM Founder Blog site
 
 The public founder blog of CTPIDM, built with Jekyll and wrapped in the
-CTPIDM site themes via a theme bridge sharing the main site's saved theme.
+CTPIDM site masthead, nav, footer and themes. Header, footer and
+stylesheet are copied from the main site source by
+`founder-blogs/build_blogs.py`; the theme bridge shares the main site's
+saved theme (same origin).
 
 Live site: https://ctpidm.github.io/blog/
 
