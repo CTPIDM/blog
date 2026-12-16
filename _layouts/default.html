@@ -6,6 +6,15 @@
 <meta name="color-scheme" content="light dark">
 <title>{{ page.title }} | CTPIDM Founder Blog</title>
 <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<!-- Google tag (gtag.js) GA4 CTPIDM -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VVHB0243PE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-VVHB0243PE');</script>
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CTPIDM Founder Blog">
+<meta property="og:title" content="{{ page.title }} | CTPIDM Founder Blog">
+<meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
 <link rel="icon" href="/assets/branding/ctpidm-org-avatar.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
