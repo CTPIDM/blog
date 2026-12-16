@@ -1,0 +1,7 @@
+title: CTPIDM Founder Blog
+description: Founder blog of CTPIDM, by Resofactor.
+url: "https://ctpidm.github.io"
+baseurl: "/blog"
+markdown: kramdown
+permalink: /:year/:month/:day/:title/
+exclude: [README.md]
