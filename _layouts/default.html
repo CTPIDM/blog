@@ -23,9 +23,17 @@ if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
 <body id="top">
 <div class="wrap">
 {% include header.html %}
+<div class="layout">
+{% include sidebar-left.html %}
+<main class="col col-center">
 {{ content }}
+</main>
+{% include sidebar-right.html %}
+</div>
 {% include footer.html %}
 </div>
 <script src="/js/ticker-tape.js" defer></script>
+<script src="/js/ctp-music.js?v=20261202" defer></script>
+<script src="/js/sites-rotator.js" defer></script>
 </body>
 </html>
