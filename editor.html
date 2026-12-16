@@ -19,44 +19,67 @@ if(w==='full'||w==='nuke')document.documentElement.setAttribute('data-width',w);
 <link rel="stylesheet" href="/blog/assets/css/site.css">
 <link rel="stylesheet" href="/blog/assets/css/blog.css">
 <style>
-#founderEditor{font-size:18px;line-height:1.55}
+/* Editor controls/sections styled as the site template: square 1px
+   module/block boxes, title strips, .btn buttons, theme variables only
+   (no rounded cards, no hardcoded colours) so all 72 themes match.
+   Type stays large for readability. */
+#founderEditor{font-size:17px;line-height:1.55;color:var(--text)}
 #founderEditor *{box-sizing:border-box}
-#founderEditor .editor-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
-#founderEditor input[type=text],#founderEditor input[type=date],#founderEditor input[type=password],#founderEditor textarea{background:var(--bg,#0b1220);color:var(--text,#fff);border:2px solid var(--line,#46648f);border-radius:8px;padding:10px 12px;font-size:18px}
-#founderEditor button{background:var(--surface,#1d2c47);color:var(--text,#fff);border:2px solid var(--line,#46648f);border-radius:8px;padding:10px 16px;font-size:17px;font-weight:700;cursor:pointer}
-#founderEditor button:hover{border-color:var(--link-hover,#7fb0ef)}
-#founderEditor button.primary{background:var(--link,#2f6fd0);border-color:var(--link-hover,#7fb0ef);color:#fff;font-size:19px;padding:12px 22px}
-#founderEditor button.warn{background:#5a3410;border-color:#c98a3a;color:#fff}
-#founderEditor .editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-#founderEditor .card{background:var(--surface,#101c33);border:2px solid var(--border-soft,#2a4066);border-radius:12px;padding:18px}
-#founderEditor label{display:block;font-weight:700;margin:14px 0 6px}
+#founderEditor .editor-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  background:var(--blue-wash);border:1px solid var(--border-soft);padding:8px 10px;margin-bottom:14px}
+#founderEditor input[type=text],#founderEditor input[type=date],#founderEditor input[type=password],#founderEditor textarea{
+  background:var(--input-bg);color:var(--text);border:1px solid var(--border-soft);
+  border-radius:0;padding:9px 11px;font:inherit;font-size:17px}
+#founderEditor input:focus,#founderEditor textarea:focus{background:var(--input-focus,var(--input-bg));
+  border-color:var(--line);outline:2px solid var(--line);outline-offset:0}
+#founderEditor button,#founderEditor .btn{margin-top:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--btn-bg);color:var(--btn-text);border:1px solid var(--border-soft);border-radius:0;
+  padding:8px 16px;min-height:40px;cursor:pointer;
+  font-family:"Rajdhani",Tahoma,Verdana,sans-serif;font-weight:600;font-size:16px;
+  letter-spacing:1.5px;text-transform:uppercase}
+#founderEditor button:hover{border-color:var(--hover-border,var(--line));color:var(--btn-text);text-decoration:none}
+#founderEditor button.primary{background:var(--link);border-color:var(--line);color:var(--surface);font-size:17px;padding:10px 22px}
+#founderEditor button.primary:hover{filter:brightness(1.12);color:var(--surface)}
+#founderEditor button.warn{background:var(--btn-bg);border-color:var(--border-soft);color:var(--btn-text)}
+#founderEditor .editor-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#founderEditor .card{margin-bottom:0}
+#founderEditor label{display:block;font-family:"Rajdhani",Tahoma,Verdana,sans-serif;font-weight:700;
+  font-size:15px;letter-spacing:1.5px;text-transform:uppercase;color:var(--heading);margin:14px 0 6px}
 #founderEditor label:first-child{margin-top:0}
-#founderEditor #title{width:100%;font-size:26px;font-weight:700;padding:14px}
+#founderEditor label.small{text-transform:none;letter-spacing:0;font-family:inherit;font-size:15px;color:var(--text-2)}
+#founderEditor #title{width:100%;font-size:24px;font-weight:700;padding:12px}
 #founderEditor .row{display:flex;flex-wrap:wrap;gap:12px}
 #founderEditor .row>div{flex:1;min-width:180px}
 #founderEditor .row input{width:100%}
-#founderEditor .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}
-#founderEditor .toolbar button{min-width:48px;padding:8px 12px}
-#founderEditor #body{min-height:420px;background:#fff;color:#111;border-radius:8px;padding:20px;font-size:20px;line-height:1.65;outline:none}
-#founderEditor #body:focus{box-shadow:0 0 0 3px var(--link,#2f6fd0)}
-#founderEditor #body.dragover{box-shadow:0 0 0 4px var(--link-hover,#7fb0ef)}
+#founderEditor .toolbar{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px;
+  background:var(--blue-wash);border:1px solid var(--border-soft);padding:6px}
+#founderEditor .toolbar button{min-width:46px;min-height:38px;padding:6px 12px}
+#founderEditor #body{min-height:420px;background:var(--input-bg);color:var(--text);
+  border:1px solid var(--border-soft);border-radius:0;padding:18px;font-size:19px;line-height:1.65;outline:none}
+#founderEditor #body:focus{border-color:var(--line);box-shadow:inset 0 0 0 1px var(--line)}
+#founderEditor #body.dragover{box-shadow:inset 0 0 0 2px var(--line)}
 #founderEditor #body img{max-width:100%;height:auto}
 #founderEditor #source{width:100%;min-height:420px;font-family:ui-monospace,Consolas,monospace;font-size:16px;display:none}
-#founderEditor .meta{opacity:.85;font-size:15px;margin-top:10px}
-#founderEditor .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;align-items:center}
+#founderEditor .meta{color:var(--muted);font-size:15px;margin-top:10px}
+#founderEditor .editor-bar .meta{margin-top:0}
+#founderEditor .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
 #founderEditor #status{font-weight:700;margin-top:14px;min-height:28px;overflow-wrap:anywhere}
-#founderEditor #status a{color:var(--link-hover,#8fc0ff)}
-#founderEditor .preview{background:#fff;color:#111;border-radius:8px;padding:24px;min-height:300px;overflow-wrap:anywhere}
-#founderEditor .preview h2{font-size:32px;line-height:1.2;margin:0 0 8px;color:#111}
-#founderEditor .preview .pmeta{color:#555;margin-bottom:18px}
+#founderEditor #status a{color:var(--link)}
+#founderEditor .preview{background:var(--surface);color:var(--text);border:1px solid var(--border-faint,var(--border-soft));
+  border-radius:0;padding:18px;min-height:300px;overflow-wrap:anywhere}
+#founderEditor .preview h2{font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--heading)}
+#founderEditor .preview .pmeta{color:var(--muted);margin-bottom:18px}
 #founderEditor .preview img{max-width:100%;height:auto}
-#founderEditor details{margin-top:18px;border-top:1px solid var(--border-soft,#2a4066);padding-top:12px}
-#founderEditor summary{cursor:pointer;font-weight:700;font-size:18px}
-#founderEditor #posts{list-style:none;padding:0;margin:10px 0}
-#founderEditor #posts li{padding:10px 0;border-bottom:1px solid var(--border-soft,#2a4066);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-#founderEditor #posts a{color:var(--link-hover,#8fc0ff)}
-#founderEditor .small{font-size:15px;opacity:.9}
-body.editor-standalone{margin:0;background:#0b1220;color:#f2f6fc;font:18px/1.55 system-ui,Segoe UI,Arial,sans-serif}
+#founderEditor details{margin-top:16px;border:1px solid var(--border-soft);background:var(--surface)}
+#founderEditor summary{cursor:pointer}
+#founderEditor .details-body{padding:12px}
+#founderEditor #posts{list-style:none;padding:0;margin:0}
+#founderEditor #posts li{padding:9px 0;border-bottom:1px solid var(--border-faint,var(--border-soft));
+  display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#founderEditor #posts li:last-child{border-bottom:none}
+#founderEditor #posts a{color:var(--link)}
+#founderEditor .small{font-size:15px;color:var(--text-2)}
+body.editor-standalone{margin:0;background:#0b1220;color:#f2f6fc;font:17px/1.55 system-ui,Segoe UI,Arial,sans-serif}
 body.editor-standalone #founderEditor{max-width:980px;margin:0 auto;padding:18px}
 body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spacing:.04em;margin:0 0 16px}
 </style>
@@ -331,14 +354,16 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
 <div id="founderEditor">
 
 <div class="editor-bar">
-<button id="newPost">＋ New post</button>
+<button class="btn" id="newPost">＋ New post</button>
 <span class="meta" id="draftState"></span>
 <span style="flex:1"></span>
-<button id="saveDraft">Save draft</button>
-<button class="primary" id="publish">Publish ▸</button>
+<button class="btn" id="saveDraft">Save draft</button>
+<button class="btn primary" id="publish">Publish ▸</button>
 </div>
 <div class="editor-grid">
-<section class="card">
+<section class="card block">
+<div class="block-title">Write post</div>
+<div class="block-body">
 <label for="title">Title</label>
 <input id="title" type="text" placeholder="Post title">
 <div class="row">
@@ -346,18 +371,18 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
 <div><label for="labels">Labels (comma separated)</label><input id="labels" type="text" placeholder="comma, separated"></div>
 </div>
 <div class="toolbar" role="toolbar" aria-label="Formatting">
-<button data-cmd="bold"><b>B</b></button>
-<button data-cmd="italic"><i>I</i></button>
-<button data-block="H2">Heading</button>
-<button data-block="H3">Subhead</button>
-<button data-block="BLOCKQUOTE">Quote</button>
-<button data-cmd="insertUnorderedList">• List</button>
-<button data-cmd="insertOrderedList">1. List</button>
-<button id="linkBtn">🔗 Link</button>
-<button id="imgBtn">🖼 Image</button>
-<button id="imgUrlBtn">Image URL</button>
-<button data-cmd="removeFormat">Clear</button>
-<button id="toggleSource">&lt;/&gt; HTML</button>
+<button class="btn" data-cmd="bold"><b>B</b></button>
+<button class="btn" data-cmd="italic"><i>I</i></button>
+<button class="btn" data-block="H2">Heading</button>
+<button class="btn" data-block="H3">Subhead</button>
+<button class="btn" data-block="BLOCKQUOTE">Quote</button>
+<button class="btn" data-cmd="insertUnorderedList">• List</button>
+<button class="btn" data-cmd="insertOrderedList">1. List</button>
+<button class="btn" id="linkBtn">🔗 Link</button>
+<button class="btn" id="imgBtn">🖼 Image</button>
+<button class="btn" id="imgUrlBtn">Image URL</button>
+<button class="btn" data-cmd="removeFormat">Clear</button>
+<button class="btn" id="toggleSource">&lt;/&gt; HTML</button>
 </div>
 <input id="imgFile" type="file" accept="image/*" multiple hidden>
 <p class="small">🖼 Image uploads a file from your device — or drag &amp; drop / paste an image into the post. <b>Publish directly</b> uploads image files to this blog; normal Publish embeds small images in the post itself.</p>
@@ -365,31 +390,38 @@ body.editor-standalone .editor-title{font-size:24px;font-weight:800;letter-spaci
 <textarea id="source" aria-label="HTML source"></textarea>
 <div class="meta"><span id="words">0 words</span> · File: <span id="filename"></span></div>
 <div class="actions">
-<button class="primary" id="publish2">Publish ▸</button>
-<button id="copyMd">Copy post file</button>
-<button class="warn" id="clearDraft">Discard draft</button>
+<button class="btn primary" id="publish2">Publish ▸</button>
+<button class="btn" id="copyMd">Copy post file</button>
+<button class="btn warn" id="clearDraft">Discard draft</button>
 </div>
 <div id="status" role="status"></div>
 <details>
-<summary>Direct publish (optional GitHub token)</summary>
+<summary class="block-title">Direct publish (optional GitHub token)</summary>
+<div class="details-body">
 <p class="small">Normal Publish needs no token: it opens GitHub with the post already filled in — you click <b>Commit changes</b> and it goes live. Direct publish skips that click and uploads your image files to <b>assets/images/</b> in the CTPIDM blog repo. Paste a fine-grained GitHub token with Contents read/write on the CTPIDM <b>blog</b> repo. It is sent only to api.github.com and stored only in this browser if you tick remember. Never share it.</p>
 <div class="row"><div><input id="token" type="password" placeholder="github_pat_…" autocomplete="off"></div></div>
 <label class="small"><input type="checkbox" id="remember"> Remember token in this browser</label>
-<div class="actions"><button id="directPublish">Publish directly</button><button id="forgetToken">Forget token</button></div>
+<div class="actions"><button class="btn" id="directPublish">Publish directly</button><button class="btn" id="forgetToken">Forget token</button></div>
+</div>
 </details>
 <details open>
-<summary>Published posts on this blog</summary>
+<summary class="block-title">Published posts on this blog</summary>
+<div class="details-body">
 <ul id="posts"><li>Loading…</li></ul>
+</div>
 </details>
+</div>
 </section>
-<section class="card">
-<label>Preview</label>
+<section class="card block">
+<div class="block-title">Preview</div>
+<div class="block-body">
 <div class="preview">
 <h2 id="pTitle">Post title</h2>
 <div class="pmeta" id="pMeta"></div>
 <div id="pBody"></div>
 </div>
 <p class="small">Preview is the post content. On the live blog it sits inside the site header, menus and outside modules, in your saved theme.</p>
+</div>
 </section>
 </div>
 
@@ -639,7 +671,7 @@ items=items.filter(function(i){return i.name.endsWith(".md")}).sort(function(a,b
 if(!items.length){ul.innerHTML="<li>No posts yet.</li>";return}
 ul.innerHTML="";items.forEach(function(i){var li=document.createElement("li");
 var name=document.createElement("span");name.textContent=i.name.replace(/\.md$/,"");li.appendChild(name);
-var edit=document.createElement("button");edit.textContent="Load to edit";
+var edit=document.createElement("button");edit.className="btn";edit.textContent="Load to edit";
 edit.onclick=function(){loadPost(i)};li.appendChild(edit);
 var gh=document.createElement("a");gh.href=i.html_url;gh.target="_blank";gh.textContent="GitHub";li.appendChild(gh);
 ul.appendChild(li)})}catch(e){ul.innerHTML="<li>Could not list posts: "+e.message+"</li>"}}
